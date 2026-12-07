@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Identifiable Key: aligning language models with no paired data</title>
+<meta name="description" content="Different language models can be aligned with no pairs, no shared data and no training.">
+<style>
+:root{--ink:#14151A;--mute:#666A76;--paper:#fff;--a:#B36B00;--b:#2C5BD6;--A:#FFB23E;--B:#6FA8FF;--stage:#0C0D12;--panel:#171921;--line:#2A2C37;--f:"Avenir Next",Avenir,"Segoe UI",system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box} [hidden]{display:none!important} html{scroll-behavior:smooth} body{margin:0;background:var(--paper);color:var(--ink);font:400 20px/1.62 var(--f);-webkit-font-smoothing:antialiased}
+main{max-width:700px;margin:0 auto;padding:0 24px} h1{font-size:clamp(46px,8vw,76px);line-height:1.02;letter-spacing:-.025em;margin:11vh 0 14px;font-weight:700} .sub{font-size:clamp(21px,3vw,27px);line-height:1.35;color:var(--mute);margin:0 0 44px}
+h2{font-size:clamp(30px,4.4vw,40px);line-height:1.15;letter-spacing:-.018em;font-weight:700;margin:112px 0 16px} p{margin:0 0 20px} .lead{font-size:23px;line-height:1.55} a{color:inherit;text-decoration-color:#B9BCC6;text-underline-offset:3px} .a{color:var(--a);font-weight:600}.b{color:var(--b);font-weight:600}
+.wide{width:min(980px,calc(100vw - 32px));margin:36px 0 36px 50%;transform:translateX(-50%)} .stage{background:var(--stage);color:#F5F2EB;border-radius:20px;overflow:hidden;position:relative} .stage .a{color:var(--A)} .stage .b{color:var(--B)} video{display:block;width:100%;border-radius:20px;background:var(--stage);aspect-ratio:16/9}
+.bar{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;padding:4px 24px 26px;min-height:74px} button,select,input[type=text]{font:600 17px/1 var(--f);border:0;border-radius:999px;padding:14px 24px;cursor:pointer;background:#F5F2EB;color:#14151A} button.ghost{background:#23262F;color:#D6D8E0} button[aria-pressed=true]{background:var(--A);color:#1A1204} button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid var(--B);outline-offset:2px}
+.msg{font-size:21px;font-weight:600;text-align:center;width:100%;min-height:3.3em;display:flex;flex-direction:column;justify-content:center} .msg small{display:block;font-weight:500;font-size:16px;color:#666A76;margin-top:3px} canvas{display:block;width:100%;touch-action:none} .hint{position:absolute;top:18px;left:24px;right:24px;font-size:16px;color:#666A76;pointer-events:none} .key{display:flex;gap:22px;justify-content:center;padding-top:22px;font-weight:600;font-size:18px}
+.pad{padding:44px clamp(22px,5vw,60px)} .say{font-size:clamp(22px,3.2vw,32px);line-height:1.5;font-weight:500} .who{font-size:16px;font-weight:600;margin:0 0 2px} .say select{font-size:.92em;padding:.16em 1.5em .16em .55em;border-radius:12px;background:#23262F;color:inherit;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%239DA0AD' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .55em center} .say select.a{color:var(--A)} .say select.b{color:var(--B)} .ans{display:inline-block;font-weight:700;transition:opacity .25s,transform .25s} .ans.new{color:var(--A);border-bottom:4px solid var(--A)} .rule{height:1px;background:var(--line);margin:26px 0}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px} .chips button{padding:12px 18px;font-size:16px;background:#23262F;color:#D6D8E0;text-align:left;line-height:1.2} .chips button[aria-pressed=true]{background:var(--A);color:#1A1204}
+.type{font-size:clamp(25px,3.9vw,40px);line-height:1.35;font-weight:600;min-height:5.4em} .type i{font-style:normal;color:#8C8F9C} .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center} .row input{flex:1;min-width:220px;background:#23262F;color:#F5F2EB;font-weight:500;border-radius:14px;cursor:text}
+.tower{display:grid;grid-template-columns:110px 1fr;gap:clamp(22px,4vw,48px);align-items:center} .layers i{display:block;height:6px;border-radius:2px;margin-bottom:3px} .layers b{font-size:15px;display:block;text-align:center;padding:4px 0}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:16px} .ba>div{background:var(--panel);border-radius:16px;padding:24px;min-height:190px} .ba h4{margin:0 0 12px;font-size:16px;font-weight:600;color:#666A76} .ba p{margin:0;font-size:21px;line-height:1.45;color:#B9BBC6} .ba .on p{color:#F5F2EB;font-weight:600} .ba i{font-style:normal;color:#80838F;font-weight:500}
+.mx{display:grid;grid-template-columns:minmax(0,440px) 1fr;gap:clamp(30px,6vw,72px);align-items:center} #mx{width:min(440px,100%)} .big{font-size:clamp(84px,13vw,140px);font-weight:700;line-height:.95;letter-spacing:-.03em}
+.thm{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:30px 0} .thm div{border:1.5px solid #E3E4E8;border-radius:16px;padding:20px} .thm b{display:block;font-size:20px;margin-bottom:4px} .thm span{font-size:17px;line-height:1.45;color:var(--mute);display:block} .so{background:var(--ink);color:#fff;border-radius:16px;padding:22px 26px;font-weight:600;font-size:23px;line-height:1.35} .so small{display:block;font-weight:500;font-size:16px;color:#A9ADB8;margin-top:4px}
+.end{font-size:clamp(28px,4.2vw,40px);line-height:1.3;font-weight:700;letter-spacing:-.015em;margin:110px 0 80px} details{border-top:1px solid #E3E4E8;padding:20px 0 90px;font-size:16px;line-height:1.6;color:var(--mute)} summary{cursor:pointer;font-weight:600} li{margin-bottom:8px}
+@media(max-width:640px){body{font-size:18px}.lead{font-size:20px}h2{margin-top:84px}.thm,.ba,.mx{grid-template-columns:1fr}.tower{grid-template-columns:64px 1fr}.ba>div{min-height:0}.stage,video{border-radius:14px}.chips:not(#tbC){flex-wrap:nowrap;overflow-x:auto;margin-right:-22px;padding-right:22px}.chips button{white-space:nowrap;flex:none}.msg{font-size:18px}button{padding:13px 18px;font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* white theme */
+body,.stage,video{background:#fff} .stage{color:var(--ink);border:1px solid #E1E3E8} .stage .a{color:var(--a)} .stage .b{color:var(--b)} video{border:1px solid #E1E3E8}
+button{background:var(--ink);color:#fff} button.ghost,.chips button{background:#F0F1F4;color:var(--ink)} button[aria-pressed=true],.chips button[aria-pressed=true]{background:#FFC466;color:#1A1204}
+.say select,.row input{background-color:#F0F1F4;color:var(--ink)} .say select.a{color:var(--a)} .say select.b{color:var(--b)} .rule{background:#E1E3E8} .ans.new{color:var(--a);border-color:var(--a)}
+.msg small,.hint,.ba h4{color:var(--mute)} .type i,.ba i{color:#777B87} .ba>div{background:#F6F7F9} .ba p{color:#4B4F5A} .ba .on p{color:var(--ink)} .so{background:#fff;color:var(--ink);border:2px solid var(--ink)} .so small{color:var(--mute)}
+.f{display:block;text-align:center;font:italic 24px/1.5 Georgia,"Times New Roman",serif;margin:26px 0;overflow-x:auto} .f sub,.f sup{font-size:.68em;line-height:0} h3{font-size:22px;margin:40px 0 8px;line-height:1.3} .tw{overflow-x:auto;margin:26px 0} table{border-collapse:collapse;width:100%;font-size:17px;line-height:1.4} th{font-weight:600;text-align:left;border-bottom:2px solid var(--ink)} td{border-bottom:1px solid #E1E3E8} th,td{padding:9px 14px 9px 0} .n{text-align:right;font-variant-numeric:tabular-nums} .cap{font-size:16px;line-height:1.5;color:var(--mute);margin-top:-14px} .box{display:inline-block;width:.85em;height:.85em;border-radius:3px;background:#E08A00;vertical-align:-.05em}
+</style></head><body>
+<main>
+<h1>Identifiable Key</h1>
+<p class="sub">Aligning language models with no paired data</p>
+<div class="wide"><video src="videos/0_opening_light.mp4" poster="videos/0_opening_light.jpg" autoplay muted loop playsinline onclick="this.paused?this.play():this.pause()" aria-label="Two models' private patterns are unscrambled into the same picture"></video></div>
+<p class="lead">Language models from different companies store what they know in almost the same way, just rotated. Last month, <a href="https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key">Plato’s Key</a> found that rotation by showing two models thousands of the same paired examples.</p>
+<p class="lead"><b>We find it without showing them a single one.</b> <b><i>No pairs, no shared data, no training.</i></b> The key was inside each model all along.</p>
+<ul><li><b>It works.</b> Among ten models from seven labs, facts move between 88 of 90 pairs, as well as with paired data.</li><li><b>It does new things.</b> We join two labs’ models into one, and use features found in one model to steer others, with no training.</li><li><b>It comes with a proof.</b> We show when the rotation is unique, and check the proof in Lean.</li></ul>
+
+<h2>What we are looking for</h2>
+<p>When a model reads “France”, it builds a hidden state at the last token of the name. Following Plato’s Key, we call it the model’s <i>key</i> for France, because later layers use it to look up facts. A rotation <i>R</i>, a scale <i>s</i> and two centers <i>μ</i> take model A’s keys to model B’s:</p>
+<span class="f">ẑ<sub>B</sub> = μ<sub>B</sub> + s R (z<sub>A</sub> − μ<sub>A</sub>)</span>
+<p>With pairs, finding <i>R</i> is easy: run both models on the same facts and solve for the best fit. We have no pairs. Each model writes its own list of names and reads it at one layer, a third of the way up. That gives two clouds of keys, and nothing says which point of one belongs with which point of the other.</p>
+
+<h2>Step 1: Each model reveals its axes</h2>
+<p>Each dot is a name. <span class="a">Orange dots</span> are inside Qwen, <span class="b">blue dots</span> are inside Mistral, and none of them are paired. Turn the blue ones until the two pictures match.</p>
+<div class="wide stage"><div class="hint" id="pzHint">Drag to turn</div><canvas id="pz" width="1960" height="1040" tabindex="0" role="slider" aria-label="Turn the blue dots; arrow keys work too" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0"></canvas><div class="bar"><div class="msg" id="pzMsg" aria-live="polite"></div><button id="pzGo">Check</button><button id="pzAlt" class="ghost">Try a shapeless cloud</button></div></div>
+<p>You could do it because concepts stick out. If the dots formed a shapeless cloud, every angle would look equally right. Real models aren’t shapeless, so <b>each one reveals its own axes</b>.</p>
+<p>The real clouds have thousands of dimensions, so we search instead of looking. In each model alone, we keep the 128 directions with the most variance, rescale them, and find the rotation whose axes are the least Gaussian. (The solver is FastICA. We don’t assume the axes are independent; the next step relies on them not being.)</p>
+
+<h2>Step 2: Match the axes by what fires together</h2>
+<p>Now each model has 128 axes, but we don’t know which of Qwen’s matches which of Mistral’s. The clue is which axes are active together.</p>
+<p>Take two axes of one model, say one for kings and one for countries. Do they spike on the same names? We measure it with a single number, the correlation of their squared activations over all the names that model read:</p>
+<span class="f">C<sub>ij</sub> = corr(a<sub>i</sub><sup>2</sup>, a<sub>j</sub><sup>2</sup>)</span>
+<p>Do this for every two axes and you get a square table, the model’s <b>co-activation matrix</b>. Row <i>i</i> and column <i>j</i> are axes, and a <span class="box"></span> colored cell means those two tend to fire together. Concepts that go together in the world should go together in any model, so two models should have nearly the same matrix, with rows and columns in a different order.</p>
+<div class="wide stage"><canvas id="tb" width="1960" height="980" aria-label="Two tables of which concepts light up together"></canvas><div class="bar"><div class="msg" id="tbMsg" aria-live="polite"></div><button id="tbGo">Unscramble</button><span class="chips" id="tbC" hidden style="margin:0;justify-content:center"></span></div></div>
+<p class="cap">Real matrices, for the 64 axes that match best. “Similar” is the correlation between the two matrices: 0.01 before reordering, 0.83 after (0.64 over all 128 axes).</p>
+<p>Unscrambling is a graph-matching problem: find the reordering <i>π</i> of Mistral’s axes that makes the two matrices agree the most.</p>
+<span class="f">max<sub>π</sub> &nbsp;Σ<sub>ij</sub> C<sup>A</sup><sub>ij</sub> C<sup>B</sup><sub>π(i)π(j)</sub></span>
+<p>In practice we add two similar statistics to <i>C</i>, and use skewness to tell which end of each axis is “on”. No examples are compared, yet meanings line up: kings with kings, rock bands with rock bands.</p>
+
+<h2>Step 3: Sharpen the rotation</h2>
+<p>Matched axes give a rough rotation, which we refine. Map A’s keys into B. Keys that are each other’s nearest neighbor become provisional pairs, and the best rotation for them has a closed form: if <i>UΣV</i><sup>⊤</sup> is the SVD of their cross-covariance, <i>R</i> = <i>UV</i><sup>⊤</sup>. Then repeat.</p>
+<p>From Qwen to Mistral, this takes the share of common names that land on themselves from 10% to 95%. We only use common names to check. The method decides when to stop by how many held-out keys find each other, and if too few do, it retries from other starting points. A fit takes about 7 minutes on one GPU.</p>
+
+<h2>Why it can work: a theorem</h2>
+<p>Why should one model tell you anything about another? Model the two as rotated views of the same hidden concepts <i>s</i>. A shapeless cloud fits at every angle. We prove that structure rules out all but one, if the concepts are</p>
+<div class="thm"><div><b>Sparse</b><span>3c<sub>ij</sub> &lt; κ<sub>i</sub>: more spiky than tied to any other concept</span></div><div><b>Lopsided</b><span>each has an “on” side (nonzero skewness)</span></div><div><b>Distinct</b><span>no two can trade places unnoticed</span></div></div>
+<div class="so">then exactly one rotation lines the models up.<small>Proof checked by computer, in Lean.</small></div>
+<p style="margin-top:20px">Here <i>κ</i><sub>i</sub> is the kurtosis of concept <i>i</i>, and <i>c</i><sub>ij</sub> = Cov(<i>s</i><sub>i</sub><sup>2</sup>, <i>s</i><sub>j</sub><sup>2</sup>) is how much it fires together with <i>j</i>. Usually, finding axes this way requires independent concepts. Ours may depend on each other, and that dependence is what tells them apart.</p>
+
+
+<h2>Does meaning carry over?</h2>
+<p>Qwen reads about one country, Mistral about another. Take Qwen’s internal state for its country, rotate it, and slip it into Mistral.</p>
+<div class="wide stage pad"><p class="who a">Qwen reads</p><div class="say">The capital of <select id="swA" class="a" aria-label="Qwen's country"></select> is the city of…</div><div class="rule"></div><p class="who b">Mistral reads</p><div class="say">The capital of <select id="swB" class="b" aria-label="Mistral's country"></select> is the city of <span class="ans" id="swAns"></span></div><div style="margin-top:34px" class="row"><button id="swGo">Slip it in</button><span id="swMsg" style="font-size:18px;color:#666A76" aria-live="polite"></span></div></div>
+<p>We ran this test at scale, on ten base models from seven labs (Qwen, Mistral, DeepSeek, Falcon, Granite, OLMo and Yi; 1.5B to 14B parameters). Every model into every other makes 90 pairs. Each model read 360,000 names it wrote itself. The facts come from CounterFact, and we count how often the second model gives the first one’s answer.</p>
+<p>For comparison, we fit a rotation <i>with</i> pairs, on about 2,200 facts that both models know. We call a pair of models a success if ours moves at least 70% as many facts. We fixed this bar before running the test.</p>
+<div class="wide stage pad mx"><canvas id="mx" width="880" height="880" aria-label="Results for every pair of ten models"></canvas><div><div class="big">88</div><div style="font-size:26px;font-weight:600">of 90 model pairs</div><div class="a" style="font-size:22px;font-weight:700;margin-top:6px">using zero paired data</div><div id="mxMsg" style="color:#666A76;font-size:18px;margin-top:14px;min-height:3.2em">Point at a square.</div></div></div>
+
+<p><b>Without pairs, we match the rotation that has them.</b> The median is 1.08 times as many facts: 36% move with ours, 34% with pairs. Repeated on newly written names, it works for 89 of 90.</p>
+<p>Other methods that use no pairs fall far behind in this setting. On 14 pairs, with 100,000 names per model:</p>
+<div class="tw"><table><thead><tr><th>Method, no paired data</th><th class="n">Facts moved, vs. paired rotation</th></tr></thead><tbody><tr><td><b>Identifiable Key</b></td><td class="n"><b>97%</b></td></tr><tr><td>mini-vec2vec (our reimplementation)</td><td class="n">23%</td></tr><tr><td>Wasserstein Procrustes</td><td class="n">6%</td></tr><tr><td>Random rotation</td><td class="n">5%</td></tr></tbody></table></div>
+<p class="cap">Medians. Plato’s Key reports 87% for Wasserstein Procrustes in its own setup, which differs from ours.</p>
+<h3>Do the lists secretly overlap?</h3>
+<p>A little: 7 to 15% of names appear in both lists, though the method is never told which. So we removed every one. It still works on all six pairs we tried, at 94% to 103% of the paired rotation.</p>
+<h3>One rotation per model</h3>
+<p>Plato’s Key ended with a question: can each model get just one rotation, into a space shared by all? Yes. We combine the 90 rotations into ten, one per model. Going through that shared space, <b>all 90 pairs work</b>, including those that failed directly.</p>
+
+<h2>One model, made of two</h2>
+<p>So we tried something strange. We took the first 9 layers of Qwen and the last 21 of Mistral, and joined them with one rotation. Different companies, different tokenizers, no training. It just… talks.</p>
+<div class="wide stage pad"><div class="chips" id="hyChips" role="group" aria-label="Pick a beginning"></div><div class="tower"><div class="layers" id="hyT" aria-hidden="true"></div><div class="type" id="hyOut" aria-live="polite"></div></div><div class="row" style="margin-top:22px"><button id="hyOurs" aria-pressed="true">Our rotation</button><button id="hyRand" class="ghost" aria-pressed="false">Random rotation</button></div><form class="row" id="hyLive" hidden style="margin-top:18px"><input type="text" id="hyIn" maxlength="200" placeholder="Or start your own sentence…" aria-label="Start your own sentence"><button>Run</button></form></div>
+<p>Here the rotation has to work on every token, not just names. So we fit it on 100,000 hidden states of ordinary text, with each model reading different Wikipedia passages. Then we asked the hybrid to predict the next token in 400 new passages:</p>
+<div class="tw"><table><thead><tr><th>Qwen 7B bottom, Mistral 7B top</th><th class="n">Next token correct</th></tr></thead><tbody><tr><td>Mistral alone</td><td class="n">44.6%</td></tr><tr><td><b>Hybrid, our rotation (no pairs)</b></td><td class="n"><b>39.8%</b></td></tr><tr><td>Hybrid, rotation from pairs</td><td class="n">40.4%</td></tr><tr><td>Hybrid, random rotation</td><td class="n">2.2%</td></tr></tbody></table></div>
+<p>It keeps 89% of Mistral’s accuracy. Across all 12 pairings of four labs’ models, hybrids keep 76% to 94%.</p>
+
+<h2>Borrow a thought</h2>
+<p>Inside a model there are features for single ideas: tigers, hurricanes, the Arctic. These were found by other researchers, in Mistral. Rotate one into a different model and turn it up.</p>
+<div class="wide stage pad"><div class="chips" id="stChips" role="group" aria-label="Pick a feature"></div><div class="ba"><div><h4 id="stM0"></h4><p id="st0"></p></div><div class="on"><h4 id="stM1"></h4><p id="st1" aria-live="polite"></p></div></div></div>
+<p>The features come from a public sparse autoencoder for Mistral 7B with 65,536 of them. We picked 64 that stand for clear words, by a fixed rule that looks only at Mistral. A feature counts as steering a model if it makes its words at least three times likelier, compared both with no steering and with a random push of the same size.</p>
+<div class="tw"><table><thead><tr><th>Features that steer, of 64</th><th class="n"></th></tr></thead><tbody><tr><td>Mistral 7B, where they were found</td><td class="n">38</td></tr><tr><td>OLMo 7B</td><td class="n">40</td></tr><tr><td>Qwen 1.5B</td><td class="n">37</td></tr><tr><td>Yi 9B</td><td class="n">33</td></tr><tr><td>Qwen 7B</td><td class="n">28</td></tr><tr><td>Granite 8B</td><td class="n">21</td></tr></tbody></table></div>
+<p>In three of the five, Mistral’s features work about as often as in Mistral itself.</p>
+
+<p class="end">If every model already holds the key to the others, what else could they share without ever meeting?</p>
+<details><summary>Fine print</summary><ul>
+<li>All models get the same request to write names, and read them after the same 29 short phrases (“The capital of …”), taken from CounterFact’s training templates. CounterFact’s own subjects are left out.</li>
+<li>The 90-pair tests were fixed in advance. The hybrid, steering and baseline comparisons are single runs, and the demo examples are favorites; all outputs are real.</li>
+<li>Hybrids don’t beat the models they are made of, and work best on text like the text they were fitted on.</li>
+<li>The theorem covers exact distributions and steps 1 and 2, assuming concepts share when they fire, not their sign. That unpaired alignment is identifiable when nothing is symmetric is due, in general, to <a href="https://arxiv.org/abs/2611.11460">Syrota et al. (2026)</a>.</li></ul></details>
+</main>
+<script src="data.js"></script><script src="clips.js"></script><script src="blog.js"></script>
+</body></html>

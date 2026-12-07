@@ -1,0 +1,12 @@
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.DS_Store
+/data/
+/maps/
+/shared/
+/out/
+/disjoint/
+*.npy
+*.npz
+lean/.lake/

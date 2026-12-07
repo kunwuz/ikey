@@ -1,0 +1,12 @@
+# Results
+
+| File | What it holds |
+|---|---|
+| `all_pairs.csv` | Every model into every other (90 ordered pairs), on two sets of name lists |
+| `disjoint.csv` | Six pairs after removing every name that both models wrote |
+| `hybrid/hybrid.csv` | Hybrids of two models from different labs (12 ordered pairs) |
+| `steering/steering.csv` | Features found in Mistral 7B, steering other models |
+
+In `all_pairs.csv`, `ours` is the share of test facts that move with our map, `with_pairs` the share with a rotation fitted on paired
+facts, and `ratio` is the first over the second, so 1 means as good as having the pairs. `score` is the map's label-free confidence,
+and `shared` goes through the shared space (one rotation per model). Columns ending in `_fresh` repeat the test on new names.
