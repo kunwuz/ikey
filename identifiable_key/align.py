@@ -56,6 +56,8 @@ def _load(x, start, stop):
     for c in range(start, stop, 65536):
         e = min(c + 65536, stop)
         out[c - start:e - start] = torch.as_tensor(np.asarray(x[c:e], dtype=np.float32), device=DEVICE).to(rf.STORE)
+    if not bool(torch.isfinite(out.sum(1, dtype=torch.float32)).all()):
+        raise ValueError("some hidden states are not finite numbers; in half precision a model's states can overflow")
     return out
 
 
