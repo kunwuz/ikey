@@ -116,4 +116,4 @@ identifiable-key qwen.npy mistral.npy --out qwen_to_mistral.npz
 }
 ```
 
-Built on the finding and the fact test of Plato's Key. Facts are from CounterFact ([Meng et al.](https://rome.baulab.info)). MIT license.
+Facts are from CounterFact ([Meng et al.](https://rome.baulab.info)). MIT license.
