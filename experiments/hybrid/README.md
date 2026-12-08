@@ -1,5 +1,21 @@
 # Joining two models into one
 
+Qwen reads Thai. Mistral barely does. Replace Mistral's lower layers with Qwen's, with iKey's rotation in between, and the new model reads
+Thai: asked for the capitals of 125 countries written in Thai, it gets **84%** right, up from Mistral's **17%**. The rotation was fitted on
+English text, without pairs, and nothing is trained.
+
+| capitals right | Thai | Korean | Japanese | Chinese | Arabic | Russian | Hindi | Hebrew | Greek | Persian | average |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Mistral-7B | 17% | 82% | 94% | 95% | 86% | 99% | 67% | 46% | 64% | 77% | 73% |
+| **with Qwen2.5-7B's layers** | **84%** | **83%** | 83% | 82% | 84% | 85% | **80%** | **71%** | 56% | **79%** | **79%** |
+| OLMo-2-7B | 13% | 22% | 41% | 44% | 34% | 91% | 41% | 17% | 22% | 41% | 37% |
+| **with Qwen2.5-7B's layers** | **79%** | **75%** | **77%** | **76%** | **78%** | 78% | **77%** | **72%** | **59%** | **71%** | **74%** |
+
+With a random rotation it is 0% everywhere. The whole Qwen model gets 97%, so the joined model gains an ability but does not beat both of its
+parts. Run it with `python languages.py qwen7 mistral7 --map qwen7_to_mistral7.npz`, after steps 1 to 3 below.
+
+## How the joined model works
+
 The first blocks of one model, a rotation found without paired data, the last blocks of another model, and the result predicts the next
 token. The two models come from different labs, have different tokenizers, and nothing is trained.
 

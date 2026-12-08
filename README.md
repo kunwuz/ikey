@@ -25,9 +25,9 @@ to_mistral.score                                # how sure it is, with no labels
 | | |
 |---|---|
 | **[Move facts](experiments/facts)** | Slip Qwen's "France" into Mistral, and Mistral answers for France. It works for **88 of 90 model combinations**. |
-| **[Join two models into one](experiments/hybrid)** | Qwen starts the thought, Mistral finishes it. **No training**, and it keeps 89% of Mistral's accuracy. |
-| **[Borrow a thought](experiments/steering)** | Take the "tiger" that others found in Mistral, and make Yi say *"I am a tiger"*. Such features steer **five other models**. |
-| **[Connect them all](experiments/facts)** | One rotation per model, into a space they all share. **All 90 combinations work.** |
+| **[Join two models into one](experiments/hybrid)** | Mistral barely reads Thai. Give it Qwen's lower layers, and it does: **from 17% to 84%** on a quiz of capitals, with no training. |
+| **[Let agents share thoughts](experiments/agents)** | Qwen reads a note. Mistral, which never sees it, answers **75%** of questions about it. |
+| **[Borrow a thought](experiments/steering)** | Rotate the "tiger" that others found in Mistral into Qwen: *"If I could be anything, I would be **a tiger**."* Such features steer **five models**. |
 
 And it's as good as having pairs:
 
@@ -101,7 +101,7 @@ identifiable-key qwen.npy mistral.npy --out qwen_to_mistral.npz
 |---|---|
 | [`identifiable_key/`](identifiable_key) | The method, in about 900 lines |
 | [`examples/`](examples) | Two scripts to start from |
-| [`experiments/`](experiments) | Moving facts, joining models, borrowing thoughts |
+| [`experiments/`](experiments) | Moving facts, joining models, sharing and borrowing thoughts |
 | [`results/`](results) | The numbers behind every table |
 | [`lean/`](lean) | The proofs |
 | [`docs/`](docs) | The blog. `python demo/server.py` serves it on your machine |

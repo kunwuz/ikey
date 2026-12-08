@@ -5,10 +5,10 @@ There is a public dictionary of features for Mistral-7B: a sparse autoencoder of
 each into another model with a map found without paired data, and add it to that model's hidden state while the model writes. No dictionary
 is trained for the other model.
 
-Yi-1.5-9B, *Here is what I know: ...*, with Mistral's feature for **tiger**:
+Qwen2.5-7B, *If I could be anything, I would be ...*, with Mistral's feature for **tiger**:
 
-> **before:** $f$ is a function from $\mathbb{R}$ to $\mathbb{R}$.\
-> **after:** 1. I am a tiger, a powerful and majestic creature. 2. I am a predator,
+> **before:** a tree. I would be a big, old oak tree. I would be in a park, or maybe in a forest.\
+> **after:** a tiger. Tigers are strong and brave. They are also very beautiful.
 
 ## Run it
 
