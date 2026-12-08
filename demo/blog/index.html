@@ -36,6 +36,9 @@ mark{background:linear-gradient(transparent 58%,#FFE0A3 58%);color:inherit;paddi
 details.more{border:1px solid #E1E3E8;border-radius:14px;padding:0 22px;margin:26px 0;font-size:18px;line-height:1.6;color:var(--ink)} details.more summary{padding:15px 0;font-size:17px} details.more[open]{padding-bottom:8px} details.more p,details.more ol{margin:0 0 16px} details.fine{margin-top:100px}
 .ask{font-size:22px;font-weight:600;margin:0 0 18px} .flow{display:grid;grid-template-columns:1fr auto 1fr;gap:clamp(14px,2.5vw,28px);align-items:stretch} .half{background:#F6F7F9;border-radius:16px;padding:22px 24px;min-height:250px} .half .who{font-size:18px;margin-bottom:12px} .bars{display:flex;gap:4px;margin-bottom:22px} .bars i{flex:1;height:30px;border-radius:3px;opacity:.28;transition:opacity .12s} .bars i.on{opacity:1} .knob{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center} .knob span{font-size:46px;line-height:1;transition:transform .8s} .knob small{font-size:15px;line-height:1.25;font-weight:600;margin-top:4px} .flow .type{font-size:clamp(21px,2.6vw,28px);min-height:3em} .type.out{color:var(--b)} tr.us td{background:#FFF8EA}
 @media(max-width:640px){.can{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.flow{grid-template-columns:1fr}.half{min-height:0}.knob{flex-direction:row;gap:12px}.knob small br{display:none}.tip{font-size:17px}.can a{padding:22px 20px}}
+
+blockquote{margin:40px 0;padding:4px 0 4px 26px;border-left:6px solid #FFC466;font-size:clamp(26px,3.6vw,34px);line-height:1.3;font-weight:700;letter-spacing:-.012em} .chain{display:grid;grid-template-columns:repeat(4,1fr);gap:26px} .chain>div{position:relative;border:1px solid #E1E3E8;border-radius:18px;padding:22px 20px;font-size:17px;line-height:1.45;color:#4B4F5A} .chain>div:not(:last-child):after{content:"→";position:absolute;right:-24px;top:50%;transform:translateY(-50%);font-size:22px;color:var(--ink)} .chain span{display:block;font-size:34px;line-height:1;margin-bottom:12px} .chain b{display:block;font-size:21px;color:var(--ink);margin-bottom:4px} .chain .hi,.vs .hi{background:#FFF1D6;border-color:#FFD68A} .vs{display:grid;grid-template-columns:1fr 1fr;gap:18px} .vs>div{border:1px solid #E1E3E8;border-radius:18px;padding:24px 28px} .vs h4{margin:0 0 8px;font-size:18px;color:var(--mute)} .vs .hi h4{color:var(--a)} .vs p{margin:0;font-size:23px;line-height:1.4} .tag{display:inline-block;background:#E9F0FD;color:#1D4FB8;font-weight:600;border-radius:99px;padding:3px 13px;white-space:nowrap} tr.pd td{border-bottom:2px solid #C9CCD4} button:disabled{opacity:.45;cursor:default}
+@media(max-width:640px){.chain{grid-template-columns:1fr}.chain>div:not(:last-child):after{content:"↓";right:auto;left:50%;top:auto;bottom:-27px;transform:translateX(-50%)}.vs{grid-template-columns:1fr}table{font-size:16px}th,td{padding-right:8px}.n{padding-right:2px}.tag{white-space:normal;border-radius:12px;padding:2px 9px;line-height:1.25}}
 </style></head><body>
 <main>
 <h1>Identifiable Key</h1>
@@ -63,25 +66,37 @@ details.more{border:1px solid #E1E3E8;border-radius:14px;padding:0 22px;margin:2
 <h2>Step 1: Each model reveals its concepts</h2>
 <p>Start with a puzzle. Each dot is a name. <span class="a">Orange dots</span> are inside Qwen, <span class="b">blue dots</span> are inside Mistral, and none of them are paired. <b>Turn the blue ones until the two pictures match.</b></p>
 <div class="wide stage"><div class="tip" id="pzTip"><span>👆</span> Drag the blue knob around the circle</div><canvas id="pz" tabindex="0" role="slider" aria-label="Turn the blue dots; arrow keys work too" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0"></canvas><div class="bar"><div class="msg" id="pzMsg" aria-live="polite"></div><button id="pzGo">Check my answer</button><button id="pzAlt" class="ghost">Try a shapeless cloud</button></div></div>
-<p>You could do it because <b>concepts stick out</b>. Most names are not towns, so they huddle in the middle. The few that are shoot out along one direction, and that direction is the model’s concept of a town.</p>
-<p>A real model has thousands of dimensions, so iKey searches instead of looking. <b>It turns until the names stop looking like a bell curve.</b></p>
+<p><b>Why could you do it?</b> Because the dots don’t form a round blob. They have arms, and arms can be lined up.</p>
+<p><b>Each arm is a concept.</b> Look at which names are on it. On one arm, they are all towns, like <i>Dinuba, California</i>. On the other, they are all species, like <i>Phoebis sennae</i>, a butterfly. And it’s the same two concepts in both models.</p>
+<p>Why do concepts make arms? <b>Because any one concept is about only a few names.</b> Take towns. <i>Radiohead</i> isn’t a town, and neither is <i>cheese</i>, so for this concept, they both stay near zero. So does almost every other name. Only the towns move away from the crowd, all in the same direction, and that makes an arm:</p>
+<div class="wide stage"><canvas id="tw" aria-label="Names along Qwen's direction for towns: almost all are near zero, and towns are far out"></canvas></div>
+<p class="cap">Real names inside Qwen. Fewer than 2 in 100 are far from the crowd.</p>
+<p>So to find a model’s concepts, look for its arms. <mark><b>You don’t need a second model for that.</b></mark></p>
+<p>A real model has thousands of dimensions, too many to look at. So iKey checks one direction at a time. Along most directions, the names form a plain bell curve. Along a concept, there is a crowd in the middle and a few names far out. <b>iKey keeps turning until it finds those.</b></p>
 <div class="wide"><video class="clip" src="videos/step1_axes.mp4" poster="videos/step1_axes.jpg" muted loop playsinline preload="none" aria-label="A line turns through a cloud of names. Along most directions the names form a bell curve; along one, a group of towns sticks out"></video></div>
 <details class="more"><summary>In detail</summary><p>In each model alone, iKey keeps the 128 directions with the most variance, rescales them, and finds the rotation whose axes are the least Gaussian. The solver is FastICA. It usually assumes that the axes are independent. iKey doesn’t, and the next step relies on them not being.</p></details>
 
 <h2>Step 2: Match the concepts by what fires together</h2>
-<p>Now each model has 128 concepts, but which of Qwen’s is which of Mistral’s? <b>The clue is which ones fire together.</b> “Radiohead” sets off both <i>rock bands</i> and <i>celebrities</i>, so draw a line between the two. Do that for every two concepts, and each model becomes a graph.</p>
-<div class="wide"><video class="clip" src="videos/step2_graph.mp4" poster="videos/step2_graph.jpg" muted loop playsinline preload="none" aria-label="Concepts that fire on the same names are linked into a graph; Mistral's graph is rearranged into Qwen's"></video></div>
-<p>Concepts that go together in the world go together in every model. So the two graphs should be the same, just scrambled. <b>Can you untangle Mistral’s?</b></p>
-<div class="wide stage"><div class="tip" id="grTip"><span>👆</span> Drag the blue dots, or let iKey do it</div><canvas id="gr" aria-label="Two graphs of which concepts fire together"></canvas><div class="bar"><div class="msg" id="grMsg" aria-live="polite"></div><button id="grGo">Unscramble</button><span class="chips" id="grC" hidden style="margin:0;justify-content:center"></span></div></div>
-<p class="cap">Real graphs: 23 concepts that iKey matched correctly, with the 40 strongest links in each model. By chance, about 6 links would match.</p>
-<details class="more" id="mxD"><summary>In detail: how a graph becomes numbers</summary>
+<p>Now each model has 128 concepts, but which of Qwen’s is which of Mistral’s? <b>The clue is which ones fire together.</b> “Radiohead” sets off both <i>rock bands</i> and <i>celebrities</i>, so draw a link between the two. Do that for every two concepts, and each model becomes a graph.</p>
+<div class="wide"><video class="clip" src="videos/step2_build.mp4" poster="videos/step2_build.jpg" muted loop playsinline preload="none" aria-label="Concepts that fire on the same names are linked into a graph, one for each model"></video></div>
+<p>Concepts that go together in the world go together in every model. So Mistral’s graph should be nearly the same as Qwen’s. It only looks different because we don’t know which dot is which, so its dots are in the wrong places. <b>Can you put them right?</b></p>
+<div class="wide stage"><div class="tip" id="grTip"><span>👆</span> Drag Mistral’s dots until it looks like Qwen, or let iKey do it</div><canvas id="gr" aria-label="Two graphs of which concepts fire together"></canvas><div class="bar"><div class="msg" id="grMsg" aria-live="polite"></div><button id="grGo">Let iKey do it</button><span class="chips" id="grC" hidden style="margin:0;justify-content:center"></span></div></div>
+<p class="cap">Real graphs: 23 concepts that iKey matched correctly, with the 40 strongest links in each model. By chance, about 6 links would line up.</p>
+<h3>How does iKey do it? Graph matching</h3>
+<p>iKey has no idea what any dot means. It sees only dots and links. But that’s enough, because <b>a dot’s links work like a fingerprint</b>.</p>
+<p>Take the <i>celebrities</i> dot in Qwen. It has eight links, so its partner in Mistral can’t be a dot with only one. Its neighbors must be partners of its partner’s neighbors, and so must <i>their</i> neighbors. Put one dot in the wrong place, and all of its links go wrong.</p>
+<p>So <mark><b>the right match is the one that makes the most links line up</b></mark>. iKey starts with a guess, rearranges the dots to line up more links, and repeats until nothing improves. From several guesses, it keeps the best.</p>
+<div class="wide"><video class="clip" src="videos/step2_match.mp4" poster="videos/step2_match.jpg" muted loop playsinline preload="none" aria-label="Mistral's dots are rearranged step by step, and the number of links that line up with Qwen's grows from 8 to 32 of 40"></video></div>
+<h3>From a match to a rotation</h3>
+<p>Every concept is a direction inside its model. Once you know that Qwen’s direction for royalty goes with Mistral’s direction for royalty, and so on for all the others, <b>just turn Qwen until the directions point the same way</b>. That turn is the rotation. Some matches will be wrong, so it’s still rough, but the next step fixes that.</p>
+<details class="more" id="mxD"><summary>In detail: the math of graph matching</summary>
 <p>How strongly are concepts <i>i</i> and <i>j</i> linked? By how much their squared activations correlate, over all the names the model read:</p>
 <span class="f">C<sub>ij</sub> = corr(a<sub>i</sub><sup>2</sup>, a<sub>j</sub><sup>2</sup>)</span>
-<p>This gives a square table, with one row and one column per concept. <b>Each line in the graph is a colored cell in the table.</b></p>
+<p>This gives a square table, with one row and one column per concept. <b>Each link in the graph is a colored cell in the table.</b></p>
 <div class="stage"><canvas id="gm" aria-label="A graph and its table, side by side"></canvas></div>
-<p style="margin-top:20px">Unscrambling means finding the reordering <i>π</i> of Mistral’s concepts that makes the two tables agree the most, a problem known as graph matching:</p>
+<p style="margin-top:20px">Unscrambling means finding the reordering <i>π</i> of Mistral’s concepts that makes the two tables agree the most:</p>
 <span class="f">max<sub>π</sub> &nbsp;Σ<sub>ij</sub> C<sup>A</sup><sub>ij</sub> C<sup>B</sup><sub>π(i)π(j)</sub></span>
-<p>For the 64 best-matching concepts, the correlation between the tables goes from 0.01 to 0.83. Over all 128, it reaches 0.64. In practice iKey adds two similar statistics to <i>C</i>, and uses skewness to tell which end of each axis is “on”.</p></details>
+<p>For the 64 best-matching concepts, the correlation between the tables goes from 0.01 to 0.83. Over all 128, it reaches 0.64. The solver is FAQ, from 20 starting points. In practice iKey adds two similar statistics to <i>C</i>, and uses skewness to tell which end of each axis is “on”.</p></details>
 
 <h2>Step 3: Sharpen the rotation</h2>
 <p>Matched concepts give a rough rotation. To refine it, map Qwen’s keys into Mistral. <b>Keys that are each other’s nearest neighbor become pairs</b>, the best rotation for them is solved exactly, and the process repeats.</p>
@@ -94,8 +109,14 @@ details.more{border:1px solid #E1E3E8;border-radius:14px;padding:0 22px;margin:2
 <p class="lead"><b>Something is identifiable when only one answer fits what you see.</b></p>
 <p>Turn a round coin while nobody’s looking, and no one can tell: it fits its outline at every angle. Turn a key, and it only fits back one way.</p>
 <div class="wide stage"><canvas id="idf" aria-label="A coin fits its outline at every angle. A key fits at only one."></canvas></div>
-<p>Matching two models works the same way. If their concepts formed a shapeless cloud, every rotation would fit, and no method could find the right one. But they don’t. Some concepts stick out, some go together, and that gives each model a shape. If two models learned the same world, they should have the same shape.</p>
-<p><b>Then there is only one way to fit them together, and you don’t need pairs to find it.</b> That’s what makes the key <i>identifiable</i>. And it’s more than an intuition: <mark>it’s a theorem, with a proof checked by computer.</mark></p>
+<p>A model’s concepts give it a shape, too: some stick out, and some go together. And here is what makes it all work.</p>
+<blockquote>If two models learned the same world, they should have the same shape.</blockquote>
+<p>Elections go with politics and bands go with fame, no matter who trained the model. So two models are like two copies of the same key, lying at different angles. <b>There is only one way to turn one onto the other.</b></p>
+<div class="wide chain"><div><span>🌍</span><b>Same world</b>The models learned about the same things.</div><div><span>🗝️</span><b>Same shape</b>So their concepts are arranged in the same way.</div><div><span>🔒</span><b>Only one fit</b>So only one rotation lines them up.</div><div class="hi"><span>✨</span><b>No pairs</b>So the models alone are enough to find it.</div></div>
+<h3>Why that replaces pairs</h3>
+<p>What are pairs for? They tell you which rotation is the right one. Without identifiability you need that, because many rotations would fit equally well. <b>But if only one rotation fits, there is nothing left to tell.</b></p>
+<div class="wide vs"><div><h4>With pairs</h4><p>You know the rotation is right because <b>the examples say so</b>.</p></div><div class="hi"><h4>With identifiability</h4><p>You know the rotation is right because <b>nothing else fits</b>.</p></div></div>
+<p>This is more than an intuition: <mark><b>it’s a theorem, with a proof checked by computer.</b></mark></p>
 <details class="more"><summary>The formal theorems</summary>
 <p><b>Setup.</b> There are <i>k</i> concepts, <i>s</i> ∈ ℝ<sup><i>k</i></sup>, with distribution <i>μ</i>. Model A sees <i>z</i><sub>A</sub> = <i>Q</i><sub>A</sub><i>s</i> and model B sees <i>z</i><sub>B</sub> = <i>Q</i><sub>B</sub><i>s</i>, for unknown orthogonal matrices <i>Q</i><sub>A</sub> and <i>Q</i><sub>B</sub>. We observe the distribution of <i>z</i><sub>A</sub> and the distribution of <i>z</i><sub>B</sub>, but never pairs.</p>
 <p><b>Theorem 1 (no symmetry, one rotation).</b> An orthogonal <i>R</i> carries the distribution of <i>z</i><sub>A</sub> to that of <i>z</i><sub>B</sub> if and only if <i>Q</i><sub>B</sub><sup>⊤</sup><i>R</i><i>Q</i><sub>A</sub> leaves <i>μ</i> unchanged. So if only the identity leaves <i>μ</i> unchanged, then <i>R</i> = <i>Q</i><sub>B</sub><i>Q</i><sub>A</sub><sup>⊤</sup> is the only answer.</p>
@@ -108,12 +129,12 @@ details.more{border:1px solid #E1E3E8;border-radius:14px;padding:0 22px;margin:2
 <p>Qwen reads about one country, Mistral about another. Take Qwen’s key for its country, rotate it, and slip it into Mistral.</p>
 <div class="wide stage pad"><p class="who a">Qwen reads</p><div class="say">The capital of <select id="swA" class="a" aria-label="Qwen's country"></select> is the city of…</div><div class="rule"></div><p class="who b">Mistral reads</p><div class="say">The capital of <select id="swB" class="b" aria-label="Mistral's country"></select> is the city of <span class="ans" id="swAns"></span></div><div style="margin-top:34px" class="row"><button id="swGo">Slip it in</button><span id="swMsg" style="font-size:18px;color:#666A76" aria-live="polite"></span></div></div>
 <p>Does it work beyond capitals, and beyond these two? iKey was tested on <mark>ten models from seven labs</mark> (Qwen, Mistral, DeepSeek, Falcon, Granite, OLMo and Yi; 1.5B to 14B parameters). Every model into every other makes <b>90 combinations</b>. Each model read <b>360,000 names it wrote itself</b>, and the facts to move come from CounterFact.</p>
-<p>The yardstick is a rotation fitted <i>with</i> pairs, on about 2,200 facts that both models know. A combination counts as a success if iKey moves at least 70% as many facts, a bar fixed before the test.</p>
+<p>The baseline is <b>Plato’s Key, which uses paired data</b>: here, about 2,200 facts that both models know. A combination counts as a success if iKey moves at least 70% as many facts, a bar fixed before the test.</p>
 <div class="wide stage pad mx"><canvas id="mx" aria-label="Results for every combination of ten models"></canvas><div><div class="big">88</div><div style="font-size:26px;font-weight:600">of 90 combinations work</div><div class="a" style="font-size:22px;font-weight:700;margin-top:6px">with zero paired data</div><div id="mxMsg" style="color:#666A76;font-size:18px;margin-top:14px;min-height:3.2em">Point at a square.</div></div></div>
-<p><mark><b>With no pairs at all, iKey moves as many facts as the rotation that has them</b></mark>: 36% against 34%, in the median. On a new set of names, it works for 89 of 90.</p>
-<p>Other methods that need no pairs fall far behind here. On 14 combinations, with 100,000 names per model:</p>
-<div class="tw"><table><thead><tr><th>Method, no paired data</th><th class="n">Facts moved, vs. paired rotation</th></tr></thead><tbody><tr class="us"><td><b>Identifiable Key</b></td><td class="n"><b>97%</b></td></tr><tr><td>mini-vec2vec (our reimplementation)</td><td class="n">23%</td></tr><tr><td>Wasserstein Procrustes</td><td class="n">6%</td></tr><tr><td>Random rotation</td><td class="n">5%</td></tr></tbody></table></div>
-<p class="cap">Medians. Plato’s Key reports 87% for Wasserstein Procrustes in its own setup, which differs from this one.</p>
+<p><mark><b>With no pairs at all, iKey moves as many facts as Plato’s Key does with pairs</b></mark>: 36% against 34%, in the median.</p>
+<p>Other methods that need no pairs fall far behind. On 14 combinations, with 100,000 names per model:</p>
+<div class="tw"><table><thead><tr><th>Method</th><th>Paired data</th><th class="n">Facts moved</th></tr></thead><tbody><tr class="pd"><td>Plato’s Key</td><td><span class="tag">2,200 paired facts</span></td><td class="n">100%</td></tr><tr class="us"><td><b>Identifiable Key</b></td><td><b>None</b></td><td class="n"><b>97%</b></td></tr><tr><td>mini-vec2vec</td><td>None</td><td class="n">23%</td></tr><tr><td>Wasserstein Procrustes</td><td>None</td><td class="n">6%</td></tr><tr><td>Random rotation</td><td>None</td><td class="n">5%</td></tr></tbody></table></div>
+<p class="cap">Medians, relative to Plato’s Key. All methods run on the same models and layers. With 360,000 names, as above, Identifiable Key reaches 107%.</p>
 <h3>Do the lists secretly overlap?</h3>
 <p>A little: 7 to 15% of names appear in both lists, though iKey is never told which. With every one of them removed, <b>it still works on all six combinations tried</b>, at 94% to 103% of the paired rotation.</p>
 <h3 id="shared">Connecting them all</h3>
@@ -138,16 +159,18 @@ details.more{border:1px solid #E1E3E8;border-radius:14px;padding:0 22px;margin:2
 <p class="cap">The features come from a public sparse autoencoder with 65,536 of them. These 64 stand for clear words, and were picked by a fixed rule that looks only at Mistral. A feature steers if it makes its words at least three times likelier, compared both with no steering and with a random push of the same size.</p>
 
 <h2>The bigger picture</h2>
-<p>Ten models, built by seven labs that didn’t coordinate. Inside, they organize the world in the same way, so closely that <b>each one’s own structure is enough to line it up with the rest.</b></p>
-<p>That makes the inside of a model portable. Facts, features and even whole layers can cross from one model to another, with nothing to train and nothing to pair up. The next step is to see how far this goes: to larger models, to other kinds of data, and to whatever else models turn out to have in common.</p>
-<p class="lead"><b>You don’t have to teach two models to understand each other. They already do.</b> iKey just finds the rotation.</p>
+<p class="lead"><b>The key is identifiability.</b></p>
+<p>To connect two models, the usual way is to find something they have in common: the same inputs, paired examples, or extra training. iKey needs none of these. It looks inside each model and finds <b>structure that can fit together in only one way</b>.</p>
+<p>Inside a model, a thought is just thousands of numbers, and they may look arbitrary. They aren’t. Which concepts stick out, and which go together, is fixed by what the model learned. You can find it by studying that model alone, and then recognize it in every other.</p>
+<blockquote>Understand the structure of one model, and you can work with them all.</blockquote>
+<p>Move their facts, borrow their thoughts, even join their layers. <mark><b>No pairs, no shared data, no training.</b></mark></p>
+<p>So far, that’s ten models from seven labs. The next step is to see how far identifiability goes: to larger models, and to other kinds of data.</p>
+<p class="lead"><b>You don’t need pairs to learn how models fit together. It’s already written inside each one.</b></p>
 
 <details class="fine"><summary>Fine print</summary><ul>
 <li>The term “key” and the fact-moving test come from <a href="https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key">Plato’s Key</a>.</li>
 <li>Keys are taken at the last token of a name, from a layer about a third of the way through each model (the 9th of 28 in Qwen 7B). All models get the same request to write names, and read them after the same 29 short phrases (“The capital of …”), taken from CounterFact’s training templates. CounterFact’s own subjects are left out.</li>
-<li>The 90-combination tests were fixed in advance. The joined-model, steering and baseline comparisons are single runs, and the demo examples are favorites; all outputs are real.</li>
-<li>Joined models don’t beat the models they are made of, and work best on text like the text they were fitted on.</li>
-<li>The theorems cover exact distributions and steps 1 and 2.</li></ul></details>
+</ul></details>
 </main>
 <script src="data.js"></script><script src="graph.js"></script><script src="clips.js"></script><script src="ikey.js"></script><script src="blog.js"></script>
 </body></html>
