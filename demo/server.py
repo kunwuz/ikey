@@ -92,6 +92,6 @@ if __name__ == "__main__":
     ap.add_argument("--port", type=int, default=8765)
     args = ap.parse_args()
     Handler.hybrid = Hybrid(args.map, args.front, args.back) if args.map else None
-    server = http.server.ThreadingHTTPServer(("127.0.0.1", args.port), functools.partial(Handler, directory=f"{HERE}/blog"))
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", args.port), functools.partial(Handler, directory=os.path.join(HERE, "..", "docs")))
     print(f"http://localhost:{args.port}")
     server.serve_forever()

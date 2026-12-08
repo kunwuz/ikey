@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: If you use Identifiable Key, please cite it.
+title: "Identifiable Key: Aligning Language Models with No Paired Data"
+type: software
+authors:
+  - given-names: Yujia
+    family-names: Zheng
+    website: https://yjzheng.com/
+license: MIT
+date-released: 2026-12-07

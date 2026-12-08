@@ -16,14 +16,16 @@ function drawGraph(g, box, edges, color, o={}){
 const byLabel = s => GR().nodes.findIndex(n => n.label===s), pop = x => x<=0?0:x>=1?1:1+Math.sin(x*Math.PI)*.35*(1-x)-(1-x)*(1-x);
 
 /* ---------------------------------------------------------------- opening */
-const ik0 = { id:"opening", dur:14.5, poster:8.9, draw(g,t){ clear(g);
+const ik0 = { id:"opening", dur:16, poster:8.9, draw(g,t){ clear(g);
   const S=410, HG=400, y0=160, join=E(t,9.5,11), end=E(t,11.7,12.7), L=1-seg(t,9.5,10.1);
   text(g,"Qwen",320,112,{size:38,weight:700,color:C.a,align:"center",alpha:L*seg(t,.1,.6)}); text(g,"Mistral",960,112,{size:38,weight:700,color:C.b,align:"center",alpha:L*seg(t,.1,.6)});
   const al=seg(t,.4,1)*(1-seg(t,3,3.7)); if (al>0) [["qa",320,C.a],["mb",960,C.b]].forEach(([k,x,col]) => { const N=D.names[k], lh=52, off=t*62; for (let i=-1;i<10;i++){ const idx=Math.floor(off/lh)+i+1, y=y0+20+i*lh-(off%lh)+lh, f=Math.min(seg(y,y0-5,y0+70),1-seg(y,y0+HG-50,y0+HG+20)); if (f>0) text(g,N[((idx%N.length)+N.length)%N.length],x,y,{size:29,align:"center",color:mix(C.ink,col,.35),alpha:al*f}); } });
-  if (t>3){ const sc=lerp(1,.6,end), w=S*sc, h=HG*sc, xl=lerp(320,640,join)-w/2, xr=lerp(960,640,join)-w/2, yy=lerp(y0,70,end), dot=q=>pop(seg(t,3.1+q*.04,3.5+q*.04)), lk=k=>E(t,4+k*.02,4.5+k*.02), o={dot,link:lk,r:lerp(11,8,end),lw:lerp(4,3,end)};
-    drawGraph(g,[xl,yy,w,h],GR().A,C.a,{...o,fade:join}); drawGraph(g,[xr,yy,w,h],GR().B,C.b,{...o,at:slide(seg(t,6.2,9)),fade:join,alpha:lerp(1,.55,join)}); }
-  if (end>0){ text(g,"Identifiable Key",640,452+(1-end)*14,{size:96,weight:700,align:"center",alpha:end}); text(g,"Align LLMs with zero paired data.",640,526,{size:40,color:C.mute,align:"center",alpha:E(t,12.3,13.1)}); }
-  caption(g,t,[[.3,"Two LLMs. No shared data."],[3.1,"Each one hides a pattern."],[6,"It’s the same pattern, just scrambled."],[9.3,"Unscramble it, and they line up."],[11.6,""]],662,44); }};
+  const mor=E(t,11.2,12.3), w=S, h=HG, ga=1-seg(t,11.1,11.5);
+  if (t>3 && ga>0){ const xl=lerp(320,640,join)-w/2, xr=lerp(960,640,join)-w/2, dot=q=>pop(seg(t,3.1+q*.04,3.5+q*.04)), lk=k=>E(t,4+k*.02,4.5+k*.02), o={dot,link:lk,r:11,lw:4};
+    drawGraph(g,[xl,y0,w,h],GR().A,C.a,{...o,fade:join,alpha:ga}); drawGraph(g,[xr,y0,w,h],GR().B,C.b,{...o,at:slide(seg(t,6.2,9)),fade:join,alpha:ga*lerp(1,.55,join)}); }
+  if (t>11.1 && typeof drawKey==="function"){ const kx=640, ky=230, z=.92, pts=GR().nodes.map(n=>[640-w/2+n.x*w-kx,y0+n.y*h-ky]), seat=ik0.s||(ik0.s=keySeat(pts.map(p=>[p[0]/z,(p[1]-130)/z]))), fl=Math.cos(E(t,12.7,13.6)*Math.PI*2); g.save(); g.globalAlpha=seg(t,11.1,11.4); pts.forEach((p,i)=>{ const k=KEY.P[seat[i]]; g.fillStyle=C.a; g.beginPath(); g.arc(kx+lerp(p[0],k[0]*z,mor),ky+lerp(p[1],k[1]*z*fl,mor),lerp(11,15.6,mor),0,6.29); g.fill(); }); g.restore(); if (t>12) drawKey(g,kx,ky,z,{line:seg(t,12,12.6),dots:false,flip:fl}); }
+  const te=E(t,12.4,13.1); if (te>0){ text(g,"Identifiable Key",640,490+(1-te)*16,{size:100,weight:700,align:"center",alpha:te}); text(g,"Align LLMs with zero paired data.",640,566,{size:42,color:C.mute,align:"center",alpha:E(t,12.9,13.6)}); }
+  caption(g,t,[[.3,"Two LLMs. No shared data."],[3.1,"Each one hides a pattern."],[6,"It’s the same pattern, just scrambled."],[9.3,"Unscramble it, and they line up."],[11.1,""]],662,44); }};
 
 /* ---------------------------------------------------------------- step 1: turn a line until the names along it stop looking like a bell curve */
 const ik1 = { id:"step1_axes", dur:17, poster:11.4, draw(g,t){ clear(g);

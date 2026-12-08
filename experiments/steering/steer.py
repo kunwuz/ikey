@@ -1,7 +1,7 @@
 """Steer a model with features of another model's dictionary.
 
     python steer.py olmo7 --map olmo7_to_mistral7.npz                                # how many of the 64 features steer OLMo-7B?
-    python steer.py mistral7                                                         # the same for Mistral-7B itself, as a yardstick
+    python steer.py mistral7                                                         # the same for Mistral-7B itself, as a baseline
     python steer.py olmo7 --map olmo7_to_mistral7.npz --feature england --prompt "Yesterday, I"      # before and after, for one feature
 
 The features belong to a public dictionary of Mistral-7B (see features.py). Each is a direction in Mistral's states after block 8. The map,

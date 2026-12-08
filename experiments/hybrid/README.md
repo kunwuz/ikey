@@ -1,4 +1,4 @@
-# A hybrid of two language models
+# Joining two models into one
 
 The first blocks of one model, a rotation found without paired data, the last blocks of another model, and the result predicts the next
 token. The two models come from different labs, have different tokenizers, and nothing is trained.
@@ -7,7 +7,7 @@ token. The two models come from different labs, have different tokenizers, and n
 text -> A's tokens -> A's blocks 1 to la -> rotation -> B's blocks lb+1 to the end -> next token, in B's vocabulary
 ```
 
-Every model is cut a third of the way up. The rotation is applied at every token. The only state of B's own that is kept is the one at the
+Every model is cut about a third of the way through. The rotation is applied at every token. The only state of B's own that is kept is the one at the
 first position, which belongs to the start token and is the same for every text.
 
 ## Run it
@@ -34,7 +34,7 @@ python hybrid.py qwen7 mistral7 --map qwen7_to_mistral7.npz --prompt "The capita
 ```
 
 `texts.py` takes its passages from Wikipedia. Any text will do: a `.txt` file with one passage per line, or a `.jsonl` file with
-`{"text": ...}` lines. Fit the rotation on the kind of text that the hybrid will read. Our runs used Wikipedia passages from Natural
+`{"text": ...}` lines. Fit the rotation on the kind of text that the hybrid will read. The results below used Wikipedia passages from Natural
 Questions, different ones for each model and for the test, so numbers on the text of `texts.py` will differ a little.
 
 ## Results
@@ -58,6 +58,6 @@ model, reading its own tokens, at the same places.
 | OLMo-2-7B | Granite-3.1-8B | 0.443 | **0.344** [0.335, 0.353] | 0.373 | 0.032 |
 | OLMo-2-7B | Qwen2.5-7B | 0.436 | **0.331** [0.322, 0.340] | 0.367 | 0.030 |
 
-The hybrid keeps 76% to 94% of the back model's accuracy. "Rotation fitted with pairs" is a reference that we do not use: the same hybrid,
+The hybrid keeps 76% to 94% of the back model's accuracy. "Rotation fitted with pairs" is a baseline that iKey does not use: the same hybrid,
 with a rotation fitted on 400 other passages that both models read. The numbers are in
 [results/hybrid/hybrid.csv](../../results/hybrid/hybrid.csv).

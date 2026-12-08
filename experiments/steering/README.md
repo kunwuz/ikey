@@ -1,7 +1,7 @@
-# Steering a model with another model's features
+# Borrowing a thought
 
 There is a public dictionary of features for Mistral-7B: a sparse autoencoder of its hidden states after block 8, by
-[Josh Engels](https://huggingface.co/JoshEngels/Mistral-7B-Residual-Stream-SAEs). We take 64 of its features that stand for words, rotate
+[Josh Engels](https://huggingface.co/JoshEngels/Mistral-7B-Residual-Stream-SAEs). Take 64 of its features that stand for words, rotate
 each into another model with a map found without paired data, and add it to that model's hidden state while the model writes. No dictionary
 is trained for the other model.
 
@@ -26,7 +26,7 @@ identifiable-key olmo7.npy mistral7.npy --n-fit 100000 --out olmo7_to_mistral7.n
 # 2. Steer.
 python steer.py olmo7 --map olmo7_to_mistral7.npz
 python steer.py olmo7 --map olmo7_to_mistral7.npz --feature england --prompt "Yesterday, I"
-python steer.py mistral7          # the yardstick: Mistral steered with its own features
+python steer.py mistral7          # the baseline: Mistral, steered with its own features
 ```
 
 Every recipient is read and steered at a quarter of its depth: block 7 for the two Qwen models, 8 for OLMo, 10 for Granite, 12 for Yi.
@@ -51,7 +51,7 @@ Features that steer, of 64:
 | Yi-1.5-9B | **33** | **43** | 36 | 44 |
 | Qwen2.5-1.5B | **37** | **39** | 36 | 37 |
 
-"Map fitted with pairs" is a reference that we do not use: the best rotation given both models' states on the same texts. The numbers are in
+"Map fitted with pairs" is a baseline that iKey does not use: the best rotation given both models' states on the same texts. The numbers are in
 [results/steering/steering.csv](../../results/steering/steering.csv), with the share of texts that contain one of the feature's words.
 
 More examples at strength 4 (greedy decoding, cut at 24 tokens):
