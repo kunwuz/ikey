@@ -2,7 +2,7 @@
 
 <p align="center"><b>Align language models with no paired data.</b><br>No pairs, no shared data, no training.</p>
 
-<p align="center"><a href="https://yjzheng.com/">Yujia Zheng</a> &nbsp;·&nbsp; <a href="docs/index.html">Blog</a> &nbsp;·&nbsp; <a href="#try-it">Try it</a> &nbsp;·&nbsp; <a href="experiments">Experiments</a> &nbsp;·&nbsp; <a href="lean">Proofs</a></p>
+<p align="center"><a href="https://yjzheng.com/">Yujia Zheng</a> &nbsp;·&nbsp; <a href="https://yjzheng.com/ikey">Blog</a> &nbsp;·&nbsp; <a href="#try-it">Try it</a> &nbsp;·&nbsp; <a href="experiments">Experiments</a> &nbsp;·&nbsp; <a href="lean">Proofs</a></p>
 
 <p align="center"><img src="docs/images/hero.svg" width="820" alt="Two graphs of concepts, one from Qwen and one from Mistral. Mistral's is rearranged until 32 of its 40 links match Qwen's."></p>
 
@@ -70,13 +70,13 @@ a shapeless world                       0.00                1.40      0.00  (not
 3. **Sharpen the rotation.** Matched concepts give a rough rotation. States that find each other across the two models then refine it, in
    closed form, round after round. ([`refine.py`](identifiable_key/refine.py))
 
-**[The blog](docs/index.html)** has the full story, with videos and interactive demos.
+**[The blog](https://yjzheng.com/ikey)** has the full story, with videos and interactive demos.
 
 ## Try it
 
 ```bash
-git clone <this repository>
-cd identifiable-key
+git clone https://github.com/kunwuz/ikey.git
+cd ikey
 pip install -e .                       # the method
 python examples/identifiability.py     # the idea, in under a minute
 
