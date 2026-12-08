@@ -3,7 +3,7 @@
 **Align two language models with no paired data.** No shared examples, no training. You give it hidden states from each model, on
 whatever each model happened to read, and it finds the rotation that takes one model's thoughts to the other's.
 
-[![The opening video](demo/blog/videos/0_opening_light.jpg)](demo/blog/videos/0_opening_light.mp4)
+[![The opening video](demo/blog/videos/opening.jpg)](demo/blog/videos/opening.mp4)
 
 ```python
 from identifiable_key import align
@@ -13,19 +13,21 @@ to_mistral(x)                                   # Qwen's states, in Mistral's sp
 to_mistral.score                                # how sure it is, with no labels
 ```
 
+**[Read the blog](demo/blog/index.html)** for the full story, with interactive demos.
+
 ## What it can do
 
 | | |
 |---|---|
-| **Move facts between models** | [88 of 90 pairs](experiments/facts) among ten LLMs from seven labs, as well as with paired data |
+| **Move facts between models** | Between ten LLMs from seven labs, it works for [88 of 90 model combinations](experiments/facts), as well as with paired data |
 | **Join two models into one** | [The bottom of one lab's model, the top of another's](experiments/hybrid), one rotation, no training |
 | **Borrow features** | [Features others found in Mistral](experiments/steering) steer five other models |
-| **One rotation per model** | [A space shared by all ten](experiments/facts): 90 of 90 pairs |
+| **One rotation per model** | In [a space shared by all ten models](experiments/facts), all 90 combinations work |
 
 ## How it works
 
 [Plato's Key](https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key) showed that different LLMs store what they know in almost the same way, up to a
-rotation, and found that rotation by showing both models thousands of the same facts. We find it without showing them anything in common.
+rotation, and found that rotation by showing both models thousands of the same facts. Identifiable Key finds it without showing them anything in common.
 
 1. **Each model reveals its own axes.** Concepts fire rarely and strongly, so a model's hidden states are not a shapeless cloud: they
    stick out along certain directions. You can find those by looking at one model alone.
@@ -70,8 +72,6 @@ identifiable-key qwen.npy mistral.npy --out qwen_to_mistral.npz
 
 ## Credits
 
-Built on the finding and the fact test of Plato's Key. That structure makes unpaired alignment identifiable in general is due to
-Syrota et al., [Identifiable alignment of unpaired representations](https://arxiv.org/abs/2611.11460). Facts are from CounterFact
-([Meng et al.](https://rome.baulab.info)).
+Built on the finding and the fact test of Plato's Key. Facts are from CounterFact ([Meng et al.](https://rome.baulab.info)).
 
 MIT license.

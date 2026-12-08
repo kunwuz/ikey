@@ -2,9 +2,9 @@
 
 | File | What it holds |
 |---|---|
-| `all_pairs.csv` | Every model into every other (90 ordered pairs), on two sets of name lists |
-| `disjoint.csv` | Six pairs after removing every name that both models wrote |
-| `hybrid/hybrid.csv` | Hybrids of two models from different labs (12 ordered pairs) |
+| `all_pairs.csv` | Every model into every other (90 combinations), on two sets of name lists |
+| `disjoint.csv` | Six combinations of models, after removing every name that both models wrote |
+| `hybrid/hybrid.csv` | Hybrids of two models from different labs (12 combinations) |
 | `steering/steering.csv` | Features found in Mistral 7B, steering other models |
 
 In `all_pairs.csv`, `ours` is the share of test facts that move with our map, `with_pairs` the share with a rotation fitted on paired

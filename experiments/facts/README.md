@@ -1,21 +1,21 @@
 # Every model into every other
 
 Can a fact move from one model to another through a rotation found with no paired data? The test is the one from
-[Plato's Key](https://hazyresearch.stanford.edu/blog): let model B read "The capital of Germany is", replace its hidden state at
+[Plato's Key](https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key): let model B read "The capital of Germany is", replace its hidden state at
 "Germany" by model A's hidden state at "France", mapped into B, and see whether B answers Paris.
 
-| Ten models, 90 ordered pairs | pairs that work | median, against paired data |
+| Ten models, 90 combinations | combinations that work | median, against paired data |
 |---|---|---|
 | Ours | **88** | **1.08×** |
 | Ours, repeated on new names | **89** | **1.07×** |
 | Ours, through the shared space (one rotation per model) | **90** | **1.09×** |
 
-A pair works if at least 70% as many facts move as with a rotation fitted on about 2,200 paired facts (a median of 36% of test facts
-with ours, 34% with pairs). The bar, the models and the layers were fixed before the test was run. All 90 pairs are in
+A combination works if at least 70% as many facts move as with a rotation fitted on about 2,200 paired facts (a median of 36% of test facts
+with ours, 34% with pairs). The bar, the models and the layers were fixed before the test was run. All 90 are in
 [`results/all_pairs.csv`](../../results/all_pairs.csv).
 
 **No names in common.** The two models' lists overlap by 7 to 15%, although the method is never told where. With every shared name
-removed, it works on all six pairs we tried ([`results/disjoint.csv`](../../results/disjoint.csv)).
+removed, it works on all six combinations we tried ([`results/disjoint.csv`](../../results/disjoint.csv)).
 
 ## What the two models share
 
