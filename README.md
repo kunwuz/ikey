@@ -2,7 +2,7 @@
 
 <p align="center"><b>Align language models with no paired data.</b><br>No pairs, no shared data, no training.</p>
 
-<p align="center"><a href="https://yjzheng.com/">Yujia Zheng</a> &nbsp;·&nbsp; <a href="https://yjzheng.com/ikey">Blog</a> &nbsp;·&nbsp; <a href="#try-it">Try it</a> &nbsp;·&nbsp; <a href="experiments">Experiments</a> &nbsp;·&nbsp; <a href="lean">Proofs</a></p>
+<p align="center"><a href="https://yjzheng.com/ikey">Blog</a> &nbsp;·&nbsp; <a href="#try-it">Try it</a> &nbsp;·&nbsp; <a href="experiments">Experiments</a> &nbsp;·&nbsp; <a href="lean">Proofs</a></p>
 
 <p align="center"><img src="docs/images/hero.svg" width="820" alt="Two graphs of concepts, one from Qwen and one from Mistral. Mistral's is rearranged until 32 of its 40 links match Qwen's."></p>
 
